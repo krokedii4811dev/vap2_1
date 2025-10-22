@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Вейп симулятор</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Главный экран с затяжкой -->
+  <div id="mainScreen" class="screen active">
+    <div class="left-panel" aria-label="Индикатор затяжки">
+      <div class="indicator-fill"></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="vape-device" role="button" aria-label="Удерживайте для затяжки" tabindex="0">
+        <div class="vape-unified">
+          <div class="pod-section">
+            <div class="liquid-window"></div>
+          </div>
+          <div class="body-section">
+            <div class="power-indicator"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="smokeCanvas"></canvas>
+
+    <button class="shop-btn" id="shopBtn">Магазин</button>
+  </div>
+
+  <!-- Экран магазина -->
+  <div id="shopScreen" class="screen">
+    <div class="shop-header">
+      <button class="back-btn" id="backBtn">← Назад</button>
+      <h2>Выбери вейп</h2>
+    </div>
+
+    <div class="carousel-container">
+      <div class="carousel" id="carousel">
+        <!-- Карточки вейпов генерируются через JS -->
+      </div>
+    </div>
+
+    <div class="carousel-dots" id="carouselDots"></div>
+
+    <button class="select-btn" id="selectBtn">Выбрать</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

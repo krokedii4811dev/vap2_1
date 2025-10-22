@@ -1,0 +1,386 @@
+:root {
+  --indicator-width: 20px;
+  --indicator-max-h: 200px;
+  --bg-start: #f5f7fa;
+  --bg-end: #e3e8ef;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+}
+
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  overflow: hidden;
+  transition: background 0.3s ease-out, opacity 0.4s ease, transform 0.4s ease;
+  opacity: 0;
+  transform: translateX(100%);
+  pointer-events: none;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+}
+
+/* Левый индикатор - ОРАНЖЕВЫЙ */
+.left-panel {
+  position: fixed;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  width: var(--indicator-width);
+  height: var(--indicator-max-h);
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+.indicator-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #ff6b35 0%, #f7931e 100%);
+  transition: height 60ms linear;
+  will-change: height;
+  box-shadow: 0 -2px 12px rgba(255, 107, 53, 0.6);
+  border-radius: 10px;
+}
+
+/* Центральная сцена */
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-0.5px, 0.5px); }
+  20% { transform: translate(0.5px, -0.5px); }
+  30% { transform: translate(-0.5px, -0.5px); }
+  40% { transform: translate(0.5px, 0.5px); }
+  50% { transform: translate(-0.5px, 0.5px); }
+  60% { transform: translate(0.5px, -0.5px); }
+  70% { transform: translate(-0.5px, -0.5px); }
+  80% { transform: translate(0.5px, 0.5px); }
+  90% { transform: translate(-0.5px, 0.5px); }
+}
+
+.stage.shaking {
+  animation: shake 0.2s ease-in-out infinite;
+}
+
+/* Минималистичный слитный под */
+.vape-device {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+  will-change: transform;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+.vape-unified {
+  width: 50px;
+  height: 310px;
+  background: linear-gradient(180deg, #2a2d35 0%, #1e2024 35%, #3a4148 100%);
+  border-radius: 25px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 2px 6px rgba(255, 255, 255, 0.08),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.pod-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 95px;
+  background: linear-gradient(180deg, rgba(42, 45, 53, 0.95) 0%, transparent 100%);
+  border-radius: 25px 25px 8px 8px;
+  padding: 12px 8px;
+}
+
+.liquid-window {
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(135deg, rgba(255, 190, 100, 0.35) 0%, rgba(255, 170, 80, 0.55) 100%);
+  border-radius: 8px;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.25),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-window::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), transparent);
+  border-radius: 8px 8px 0 0;
+}
+
+.body-section {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.power-indicator {
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 107, 53, 0.9), rgba(247, 147, 30, 0.4));
+  border-radius: 50%;
+  box-shadow: 
+    0 2px 8px rgba(255, 107, 53, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+#smokeCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  will-change: contents;
+}
+
+/* Кнопка магазина - СИНИЙ/ФИОЛЕТОВЫЙ */
+.shop-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+  z-index: 30;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.shop-btn:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+/* Экран магазина */
+#shopScreen {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.back-btn {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s;
+}
+
+.back-btn:active {
+  transform: scale(0.95);
+}
+
+.shop-header h2 {
+  font-size: 24px;
+  color: #2a2d35;
+  font-weight: 700;
+}
+
+/* Карусель с свайпом */
+.carousel-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  margin: 20px 0;
+  cursor: grab;
+}
+
+.carousel-container:active {
+  cursor: grabbing;
+}
+
+.carousel {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding: 10px 0;
+  user-select: none;
+}
+
+.carousel.dragging {
+  transition: none;
+}
+
+.vape-card {
+  min-width: 280px;
+  height: 420px;
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.vape-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--card-color-1), var(--card-color-2));
+}
+
+.vape-card.selected {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(79, 70, 229, 0.3);
+}
+
+.vape-card:active {
+  transform: scale(0.98);
+}
+
+.vape-preview {
+  width: 70px;
+  height: 260px;
+  background: linear-gradient(180deg, var(--card-color-1), var(--card-color-2));
+  border-radius: 35px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.vape-preview::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+}
+
+.vape-info {
+  text-align: center;
+}
+
+.vape-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2a2d35;
+  margin-bottom: 6px;
+}
+
+.vape-desc {
+  font-size: 14px;
+  color: #6a7a8a;
+}
+
+/* Индикаторы (точки) */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.dot.active {
+  width: 24px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
+
+.select-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+  transition: transform 0.2s;
+}
+
+.select-btn:active {
+  transform: scale(0.95);
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .vape-card {
+    min-width: 260px;
+    height: 400px;
+  }
+}
